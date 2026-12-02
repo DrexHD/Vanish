@@ -32,7 +32,7 @@ loom {
     splitEnvironmentSourceSets()
 
     runConfigs.all {
-        ideConfigGenerated(true)
+        generateRunConfig = true
     }
 }
 

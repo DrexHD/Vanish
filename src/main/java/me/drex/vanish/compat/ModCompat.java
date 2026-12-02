@@ -58,11 +58,17 @@ public class ModCompat {
         }
         if (SQUAREMAP) {
             VanishEvents.VANISH_STATUS_CHANGE_EVENT.register((player, server, vanish) -> {
-                if (vanish) {
-                    SquaremapProvider.get().playerManager().hide(player, true);
-                } else {
-                    SquaremapProvider.get().playerManager().show(player, true);
-                }
+                // Compatibility between easyauth, squaremap and vanish
+                // see: https://github.com/DrexHD/Vanish/issues/102
+                Runnable statusChange = () -> {
+                    if (server.getPlayerList().getPlayer(player) == null) return;
+                    if (vanish) {
+                        SquaremapProvider.get().playerManager().hide(player, true);
+                    } else {
+                        SquaremapProvider.get().playerManager().show(player, true);
+                    }
+                };
+                if (server.getPlayerList().getPlayer(player) == null) server.execute(statusChange); else statusChange.run();
             });
         }
     }
