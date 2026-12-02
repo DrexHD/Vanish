@@ -71,7 +71,9 @@ public abstract class PlayerListMixin {
     )
     public void hideJoinMessage(PlayerList playerList, Component component, boolean bl, Operation<Void> original, Connection connection, ServerPlayer actor) {
         if (VanishAPI.isVanished(actor)) {
-            VanishAPI.broadcastHiddenMessage(actor, component);
+            if (ConfigManager.vanish().sendJoinDisconnectMessage) {
+                VanishAPI.broadcastHiddenMessage(actor, component);
+            }
         } else {
             original.call(playerList, component, bl);
         }
