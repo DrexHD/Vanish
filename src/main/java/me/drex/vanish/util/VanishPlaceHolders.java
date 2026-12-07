@@ -3,6 +3,7 @@ package me.drex.vanish.util;
 import eu.pb4.placeholders.api.PlaceholderResult;
 import eu.pb4.placeholders.api.Placeholders;
 import eu.pb4.placeholders.api.parsers.NodeParser;
+import me.drex.vanish.VanishMod;
 import me.drex.vanish.api.VanishAPI;
 import me.drex.vanish.config.ConfigManager;
 import net.minecraft.network.chat.Component;
@@ -15,8 +16,8 @@ import static me.drex.vanish.VanishMod.MOD_ID;
 
 public class VanishPlaceHolders {
 
-    public static final Identifier VANISHED = Identifier.fromNamespaceAndPath(MOD_ID, "vanished");
-    public static final Identifier ONLINE = Identifier.fromNamespaceAndPath(MOD_ID, "online");
+    public static final Identifier VANISHED = VanishMod.id("vanished");
+    public static final Identifier ONLINE = VanishMod.id("online");
 
     private static final NodeParser PARSER = NodeParser.builder()
         .simplifiedTextFormat()

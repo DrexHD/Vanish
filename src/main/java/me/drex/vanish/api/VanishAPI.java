@@ -4,7 +4,9 @@ import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import me.drex.vanish.util.VanishManager;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.SharedSuggestionProvider;
+//? if < 26.4 {
+/*import net.minecraft.commands.SharedSuggestionProvider;
+*///?}
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.MinecraftServer;
@@ -64,7 +66,7 @@ public interface VanishAPI {
     }
 
     /**
-     * * This is preferred over {@link #canViewVanished(SharedSuggestionProvider)}, because it doesn't require creating a
+     * * This is preferred over the command source overload, because it doesn't require creating a
      * * {@link CommandSourceStack}, which can be slow when done excessively.
      *
      */
@@ -72,9 +74,15 @@ public interface VanishAPI {
         return VanishManager.canViewVanished(observer);
     }
 
-    static boolean canViewVanished(SharedSuggestionProvider observer) {
+    //? if >= 26.4 {
+    static boolean canViewVanished(CommandSourceStack observer) {
         return VanishManager.canViewVanished(observer);
     }
+    //?} else {
+    /*static boolean canViewVanished(SharedSuggestionProvider observer) {
+        return VanishManager.canViewVanished((CommandSourceStack) observer);
+    }
+    *///?}
 
     /**
      * Returns a list of players that the given {@link ServerPlayer source} can see

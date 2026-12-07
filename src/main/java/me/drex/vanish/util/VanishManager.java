@@ -12,7 +12,6 @@ import net.fabricmc.fabric.api.message.v1.ServerMessageEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientboundBossEventPacket;
@@ -92,7 +91,7 @@ public class VanishManager {
         return CAN_VIEW_VANISHED_CACHE.getOrDefault(observer, false);
     }
 
-    public static boolean canViewVanished(SharedSuggestionProvider observer) {
+    public static boolean canViewVanished(CommandSourceStack observer) {
         return Permissions.check(observer, "vanish.feature.view", 2);
     }
 

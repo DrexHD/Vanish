@@ -7,7 +7,12 @@ import me.drex.vanish.VanishMod;
 import me.drex.vanish.api.VanishAPI;
 import me.drex.vanish.config.ConfigManager;
 import me.drex.vanish.util.VanishManager;
-import me.lucko.fabric.api.permissions.v0.Permissions;
+//? if >= 26.4 {
+import net.fabricmc.fabric.api.permission.v1.PermissionPredicates;
+import net.minecraft.server.permissions.PermissionLevel;
+//? } else {
+//import me.lucko.fabric.api.permissions.v0.Permissions;
+//? }
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -17,24 +22,25 @@ import net.minecraft.server.level.ServerPlayer;
 
 import java.util.Collection;
 import java.util.Collections;
+import java.util.function.Predicate;
 
 public class VanishCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext buildContext, Commands.CommandSelection selection) {
         dispatcher.register(
             Commands.literal("vanish")
-                .requires(src -> Permissions.check(src, "vanish.command.vanish", 2))
+                .requires(permission("command.vanish"))
                 .executes(VanishCommand::vanish)
                 .then(
                     Commands.literal("reload")
-                        .requires(src -> Permissions.check(src, "vanish.command.vanish.reload", 2))
+                        .requires(permission("command.vanish.reload"))
                         .executes(VanishCommand::reload)
                 ).then(
                     Commands.literal("on")
                         .executes(ctx -> vanish(ctx.getSource(), true, Collections.singleton(ctx.getSource().getPlayerOrException()./*$ player_profile {*/ nameAndId()/*$}*/)))
                         .then(
                             Commands.argument("players", GameProfileArgument.gameProfile())
-                                .requires(src -> Permissions.check(src, "vanish.command.vanish.other", 2))
+                                .requires(permission("command.vanish.other"))
                                 .executes(ctx -> vanish(ctx.getSource(), true, GameProfileArgument.getGameProfiles(ctx, "players")))
                         )
                 ).then(
@@ -42,11 +48,19 @@ public class VanishCommand {
                         .executes(ctx -> vanish(ctx.getSource(), false, Collections.singleton(ctx.getSource().getPlayerOrException()./*$ player_profile {*/ nameAndId()/*$}*/)))
                         .then(
                             Commands.argument("players", GameProfileArgument.gameProfile())
-                                .requires(src -> Permissions.check(src, "vanish.command.vanish.other", 2))
+                                .requires(permission( "command.vanish.other"))
                                 .executes(ctx -> vanish(ctx.getSource(), false, GameProfileArgument.getGameProfiles(ctx, "players")))
                         )
                 )
         );
+    }
+
+    public static Predicate<CommandSourceStack> permission(String path) {
+        //? if >= 26.4 {
+        return PermissionPredicates.require(VanishMod.id(path.replace(".", "/")), PermissionLevel.GAMEMASTERS);
+        //? } else {
+        //return src -> Permissions.check(src, "vanish." + path, 2);
+        //? }
     }
 
     public static int vanish(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {

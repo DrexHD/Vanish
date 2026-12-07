@@ -47,9 +47,9 @@ public abstract class ServerCommonPacketListenerImplMixin {
     public void modifyPackets(Packet<?> packet, /*? if >= 1.21.6 {*/ ChannelFutureListener /*?} else {*/ /*PacketSendListener *//*?}*/ channelFutureListener, CallbackInfo ci) {
         if ((Object) this instanceof ServerGamePacketListenerImpl listener) {
             if (packet instanceof ClientboundTakeItemEntityPacket takeItemEntityPacket) {
-                Entity entity = listener.player.level().getEntity(takeItemEntityPacket.getPlayerId());
+                Entity entity = listener.player.level().getEntity(takeItemEntityPacket./*? if >= 26.4 {*/ playerId()/*? } else { */ /*getPlayerId()*/ /*?}*/);
                 if (entity instanceof ServerPlayer actor && !VanishAPI.canSeePlayer(actor, listener.player)) {
-                    this.send(new ClientboundRemoveEntitiesPacket(takeItemEntityPacket.getItemId()));
+                    this.send(new ClientboundRemoveEntitiesPacket(takeItemEntityPacket./*? if >= 26.4 {*/ itemId()/*? } else { */ /*getItemId()*/ /*?}*/));
                     ci.cancel();
                 }
             } else if (packet instanceof ClientboundPlayerInfoUpdatePacket playerInfoPacket) {

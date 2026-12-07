@@ -8,6 +8,7 @@ import me.drex.vanish.util.VanishManager;
 import me.drex.vanish.util.VanishPlaceHolders;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySelector;
 import org.slf4j.Logger;
@@ -34,5 +35,9 @@ public class VanishMod implements ModInitializer {
         VanishManager.init();
         VanishPlaceHolders.register();
         ModCompat.init();
+    }
+
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MOD_ID, path);
     }
 }
