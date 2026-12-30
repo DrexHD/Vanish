@@ -60,7 +60,7 @@ public class VanishConfig {
         @Comment("Prevent progressing advancements")
         public boolean advancementProgress = false;
 
-        @Comment("Prevent spectator progressing advancements")
+        @Comment("Prevent players in spectator mode from progressing advancements, whether they are vanished or not")
         public boolean spectatorAdvancementProgress = false;
     }
 
